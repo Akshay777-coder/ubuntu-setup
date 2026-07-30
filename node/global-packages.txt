@@ -1,0 +1,5 @@
+/usr/local/lib
++-- create-vite@9.1.2
++-- express-generator@4.16.1
+`-- typescript@7.0.2
+
