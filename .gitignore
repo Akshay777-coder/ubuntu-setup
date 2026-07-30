@@ -1,0 +1,8 @@
+venvs/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.npm/
+.ssh/
+.env
