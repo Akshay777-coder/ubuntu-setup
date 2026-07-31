@@ -1,0 +1,30 @@
+" Basic Vim settings
+
+syntax on
+filetype plugin indent on
+
+" Tabs = 4 spaces
+set tabstop=4
+set shiftwidth=4
+set softtabstop=4
+set expandtab
+
+" Auto indentation                                         set autoindent
+set smartindent                                            
+" Show matching brackets
+set showmatch
+
+" Better backspace
+set backspace=indent,eol,start
+
+" No line numbers
+set nonumber
+set norelativenumber
+
+
+" Auto close brackets and quotes
+inoremap ( ()<Esc>i
+inoremap [ []<Esc>i
+inoremap { {}<Esc>i
+inoremap " ""<Esc>i
+inoremap ' ''<Esc>i
