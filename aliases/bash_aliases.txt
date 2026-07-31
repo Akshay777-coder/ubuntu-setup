@@ -107,3 +107,18 @@ alias web='source ~/venvs/webdev/bin/activate'
 # postgresql using from termux inside ubuntu
 alias pg="psql -h 127.0.0.1 -U akshay -d akshaydb"
 alias pglist="psql -h 127.0.0.1 -U akshay -l"
+
+# git shortcuts
+alias glog="git log --oneline --graph --decorate"
+
+gclone(){
+    git clone git@github.com:Akshay777-coder/$1.git
+}
+
+gpush() {
+    local file="$1"
+    shift
+    git add "$file" &&
+    git commit -m "$*" &&
+    git push origin main
+}
