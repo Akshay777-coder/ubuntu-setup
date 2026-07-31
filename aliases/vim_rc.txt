@@ -1,4 +1,6 @@
-" Basic Vim settings
+" ==============================
+" Basic Vim Settings
+" ==============================
 
 syntax on
 filetype plugin indent on
@@ -9,8 +11,10 @@ set shiftwidth=4
 set softtabstop=4
 set expandtab
 
-" Auto indentation                                         set autoindent
-set smartindent                                            
+" Auto indentation
+set autoindent
+set smartindent
+
 " Show matching brackets
 set showmatch
 
@@ -22,9 +26,43 @@ set nonumber
 set norelativenumber
 
 
+" ==============================
 " Auto close brackets and quotes
+" ==============================
+
 inoremap ( ()<Esc>i
 inoremap [ []<Esc>i
 inoremap { {}<Esc>i
 inoremap " ""<Esc>i
 inoremap ' ''<Esc>i
+
+
+" ==============================
+" Smart Enter inside brackets
+" ==============================
+
+inoremap <expr> <CR> getline('.')[col('.')-2] =~ '[({[]' ?
+\ "\<CR>\<Esc>O" :
+\ "\<CR>"
+
+
+" ==============================
+" Auto remove closing brackets
+" ==============================
+
+inoremap <expr> <BS> 
+\ (getline('.')[col('.')-2] ==# '(' && getline('.')[col('.')-1] ==# ')') ? "\<Del><BS>" :
+\ (getline('.')[col('.')-2] ==# '[' && getline('.')[col('.')-1] ==# ']') ? "\<Del><BS>" :
+\ (getline('.')[col('.')-2] ==# '{' && getline('.')[col('.')-1] ==# '}') ? "\<Del><BS>" :
+\ (getline('.')[col('.')-2] ==# '"' && getline('.')[col('.')-1] ==# '"') ? "\<Del><BS>" :
+\ (getline('.')[col('.')-2] ==# "'" && getline('.')[col('.')-1] ==# "'") ? "\<Del><BS>" :
+\ "\<BS>"
+
+
+" ==============================
+" Smart closing brackets
+" ==============================
+
+inoremap <expr> ) getline('.')[col('.')-1] == ')' ? "\<Right>" : ")"
+inoremap <expr> ] getline('.')[col('.')-1] == ']' ? "\<Right>" : "]"
+inoremap <expr> } getline('.')[col('.')-1] == '}' ? "\<Right>" : "}"
