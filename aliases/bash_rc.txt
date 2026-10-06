@@ -122,3 +122,10 @@ gpush() {
     git commit -m "$*" &&
     git push origin main
 }
+
+# **login shortcuts**
+
+# alias akshay='exec proot-distro login ubuntu --user akshay'
+# alias Akshay='proot-distro login ubuntu --user akshay'
+# alias ubuntu='exec> proot-distro login ubuntu'
+# alias Ubuntu='proot-distro login ubuntu'
