@@ -130,10 +130,10 @@ gpush() {
 # alias ubuntu='exec proot-distro login ubuntu'
 # alias Ubuntu='proot-distro login ubuntu'
 
+# ______________________________________
+
 # Initialize PostgreSQL (run only once)
 alias pginit='mkdir -p $PREFIX/var/lib/postgresql && initdb $PREFIX/var/lib/postgresql'
-
-______________________________________
 
 # Server controls
 alias pgstart='pg_ctl -D $PREFIX/var/lib/postgresql start'
