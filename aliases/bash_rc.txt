@@ -129,3 +129,31 @@ gpush() {
 # alias Akshay='proot-distro login ubuntu --user akshay'
 # alias ubuntu='exec proot-distro login ubuntu'
 # alias Ubuntu='proot-distro login ubuntu'
+
+
+
+# PostgreSQL Configuration
+export PGDATA="$PREFIX/var/lib/postgresql"
+
+# Initialize PostgreSQL (run only once)
+alias pginit='mkdir -p "$PGDATA" && initdb "$PGDATA"'
+
+# ______________________________________
+
+# Server controls
+alias pgstart='pg_ctl -D "$PGDATA" -l "$PGDATA/server.log" start'
+alias pgstop='pg_ctl -D "$PGDATA" stop'
+alias pgrestart='pg_ctl -D "$PGDATA" restart'
+alias pgstatus='pg_ctl -D "$PGDATA" status'
+alias pglog='tail -f "$PGDATA/server.log"'
+
+# Database commands
+alias pg='psql -d akshaydb'
+alias pglist='psql -l'
+alias pgcreate='createdb'
+alias pgdrop='dropdb'
+alias pgusers='psql -c "\du"'
+alias pgdatabases='psql -c "\l"'
+
+# PostgreSQL shell
+alias pgversion='psql --version'
