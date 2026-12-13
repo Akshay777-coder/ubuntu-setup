@@ -150,4 +150,4 @@ alias data='source ~/.dataScience/bin/activate && cd ~/dataScience && clear'
 alias bye='deactivate && clear'
 
 # shortcut for jupyterlab
-alias jupy='source ~/.dataScience/bin/activate && cd ~/dataScience && clear && jupyter-lab'
+alias jupy='source ~/.dataScience/bin/activate && cd ~/dataScience && jupyter-lab'
