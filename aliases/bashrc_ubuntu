@@ -146,6 +146,8 @@ alias pglist='psql -l'
 
 
 # shortcuts for venv .dataScience
-
 alias data='source ~/.dataScience/bin/activate && cd ~/dataScience && clear'
 alias bye='deactivate'
+
+# shortcut for jupyterlab
+alias jupyterlab='jupyter-lab'
